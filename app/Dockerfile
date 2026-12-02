@@ -4,7 +4,7 @@ COPY build.gradle settings.gradle ./
 COPY src ./src
 RUN gradle --no-daemon bootJar
 
-FROM eclipse-temurin:17-jre-alpine
+FROM bellsoft/liberica-openjre-alpine-musl:17
 WORKDIR /app
 COPY --from=build /workspace/build/libs/shoplite.jar ./shoplite.jar
 USER 1001
